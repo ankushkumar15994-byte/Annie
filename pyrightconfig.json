@@ -1,0 +1,16 @@
+{
+  "pythonVersion": "3.11",
+  "pythonPlatform": "Windows",
+  "typeCheckingMode": "basic",
+  "reportMissingTypeStubs": false,
+  "extraPaths": [
+    ".",
+    "C:/Users/ANKUSH/AppData/Local/Programs/Python/Python311/Lib/site-packages"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist-electron",
+    "release"
+  ]
+}
