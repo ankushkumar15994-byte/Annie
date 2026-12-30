@@ -130,6 +130,7 @@ _TASK_CATEGORY_MAP = {
     "video_player": "SONIC",
     "youtube_video": "SONIC",
     "media_controller": "SONIC",
+    "media_editor": "SONIC",
     "workspace_matrix": "WORKSPACE",
     "desktop_control": "WORKSPACE",
     "macro_protocol": "WORKSPACE",

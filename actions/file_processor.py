@@ -155,6 +155,13 @@ def _process_image(path: Path, action: str, params: dict, speak=None) -> str:
         except Exception as e:
             return f"Convert failed: {e}"
 
+    if action == "crop":
+        try:
+            from actions.media_editor import media_editor
+            return media_editor({"action": "image_crop", "file_path": str(path), **params})
+        except Exception as e:
+            return f"Crop failed: {e}"
+
     if action == "compress":
         quality = int(params.get("quality", 70))
         try:
@@ -529,7 +536,18 @@ def _process_audio(path: Path, action: str, params: dict, speak=None) -> str:
                     f"{audio.frame_rate}Hz, "
                     f"{_file_size_str(path)}")
         except ImportError:
-            return f"Audio file: {_file_size_str(path)} (install pydub for more info)"
+            try:
+                res = subprocess.run(
+                    ["ffprobe", "-v", "quiet", "-print_format", "json", "-show_format", "-show_streams", str(path)],
+                    capture_output=True, text=True, timeout=10,
+                )
+                data = json.loads(res.stdout or "{}")
+                dur = float(data.get("format", {}).get("duration") or 0)
+                mins, secs = divmod(int(dur), 60)
+                aud = next((s for s in data.get("streams", []) if s.get("codec_type") == "audio"), {})
+                return f"Audio: {mins}m {secs}s, {aud.get('channels', '?')} ch, {aud.get('sample_rate', '?')}Hz, {_file_size_str(path)}"
+            except Exception:
+                return f"Audio file: {_file_size_str(path)}"
         except Exception as e:
             return f"Info failed: {e}"
 
@@ -564,7 +582,8 @@ def _process_audio(path: Path, action: str, params: dict, speak=None) -> str:
             audio.export(out, format=fmt)
             return f"Converted to {fmt.upper()}. Saved: {out.name}"
         except ImportError:
-            return "pydub not installed. Run: pip install pydub"
+            from actions.media_editor import media_editor
+            return media_editor({"action": "audio_convert", "file_path": str(path), "format": fmt})
         except Exception as e:
             return f"Convert failed: {e}"
 
@@ -580,7 +599,8 @@ def _process_audio(path: Path, action: str, params: dict, speak=None) -> str:
             trimmed.export(out, format=path.suffix.lstrip("."))
             return f"Trimmed audio ({int(start)}s–{int(end)}s). Saved: {out.name}"
         except ImportError:
-            return "pydub not installed."
+            from actions.media_editor import media_editor
+            return media_editor({"action": "audio_trim", "file_path": str(path), "start": str(start), "end": str(end) if end else ""})
         except Exception as e:
             return f"Trim failed: {e}"
 
@@ -661,6 +681,13 @@ def _process_video(path: Path, action: str, params: dict, speak=None) -> str:
             return f"Frame extracted at {timestamp}. Saved: {out.name}"
         except Exception as e:
             return f"Extract frame failed: {e}"
+
+    if action == "crop":
+        try:
+            from actions.media_editor import media_editor
+            return media_editor({"action": "image_crop", "file_path": str(path), **params})
+        except Exception as e:
+            return f"Crop failed: {e}"
 
     if action == "compress":
         crf = int(params.get("quality", 28))  

@@ -112,7 +112,7 @@ def find_blender_executables() -> list[str]:
                 ):
                     try:
                         with winreg.OpenKey(hive, key_path) as k:
-                            val, _ = winreg.QueryValueEx(k, None)
+                            val, _ = winreg.QueryValueEx(k, "")
                             if val:
                                 exe = str(val).strip().strip('"').split('"')[0]
                                 if exe.lower().endswith(".exe") and "program files\\windowsapps" not in exe.lower():
@@ -461,6 +461,19 @@ def blender_mcp(parameters: dict[str, Any], player=None, **_kwargs) -> str:
                 "format": fmt,
                 "selected_only": bool(parameters.get("selected_only", False)),
             })
+        elif action == "vse_edit":
+            _RENDERS_DIR.mkdir(parents=True, exist_ok=True)
+            vse_payload = {
+                "vse_op": parameters.get("vse_op") or "list_strips",
+                "filepath": parameters.get("filepath"),
+                "channel": parameters.get("channel", 1),
+                "frame_start": parameters.get("frame_start", 1),
+                "duration": parameters.get("duration", 120),
+                "strip_name": parameters.get("strip_name"),
+                "text": parameters.get("text"),
+                "font_size": parameters.get("font_size", 64),
+            }
+            resp = send_blender_command("vse_edit", vse_payload)
         elif action == "send_raw":
             raw_type = str(parameters.get("raw_command") or "get_scene_info")
             raw_params = {}
@@ -497,8 +510,24 @@ TOOL = {
                     "One of: status | install_addon | set_blender_path | launch | "
                     "get_scene_info | get_object_info | execute_code | create_object | "
                     "modify_object | delete_object | set_material | setup_lighting | "
-                    "setup_camera | render | viewport_screenshot | export | headless_run | send_raw"
+                    "setup_camera | render | viewport_screenshot | export | vse_edit | headless_run | send_raw"
                 ),
+            },
+            "vse_op": {
+                "type": "STRING",
+                "description": "For vse_edit: list_strips | add_video | add_audio | add_image | add_text | delete_strip | render_video",
+            },
+            "strip_name": {
+                "type": "STRING",
+                "description": "Strip name for vse_edit.",
+            },
+            "channel": {
+                "type": "INTEGER",
+                "description": "Timeline channel for vse_edit (default 1).",
+            },
+            "frame_start": {
+                "type": "INTEGER",
+                "description": "Start frame for vse_edit strip (default 1).",
             },
             "code": {
                 "type": "STRING",

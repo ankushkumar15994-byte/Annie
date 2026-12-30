@@ -611,6 +611,101 @@ def _cmd_export_scene(params: dict) -> dict:
     return {"status": "success", "result": {"filepath": str(filepath), "format": fmt}}
 
 
+def _cmd_vse_edit(params: dict) -> dict:
+    """Video Sequence Editor (VSE) timeline editing inside Blender."""
+    scene = bpy.context.scene
+    if scene.sequence_editor is None:
+        scene.sequence_editor_create()
+    seq = scene.sequence_editor
+    op = str(params.get("vse_op") or params.get("op") or "list_strips").lower().strip()
+    channel = int(params.get("channel") or 1)
+    frame_start = int(params.get("frame_start") or 1)
+
+    if op == "list_strips":
+        strips = [
+            {
+                "name": s.name,
+                "type": s.type,
+                "channel": s.channel,
+                "frame_start": int(s.frame_start),
+                "frame_final_duration": int(s.frame_final_duration),
+            }
+            for s in seq.sequences_all
+        ]
+        return {"status": "success", "result": {"count": len(strips), "strips": strips}}
+
+    if op == "add_video":
+        fp = params.get("filepath")
+        if not fp:
+            return {"status": "error", "message": "filepath is required for add_video."}
+        strip = seq.sequences.new_movie(
+            name=params.get("strip_name") or Path(fp).stem,
+            filepath=str(fp),
+            channel=channel,
+            frame_start=frame_start,
+        )
+        scene.frame_end = max(scene.frame_end, int(strip.frame_final_end))
+        return {"status": "success", "result": {"strip": strip.name, "frame_end": int(strip.frame_final_end)}}
+
+    if op == "add_audio":
+        fp = params.get("filepath")
+        if not fp:
+            return {"status": "error", "message": "filepath is required for add_audio."}
+        strip = seq.sequences.new_sound(
+            name=params.get("strip_name") or Path(fp).stem,
+            filepath=str(fp),
+            channel=channel,
+            frame_start=frame_start,
+        )
+        return {"status": "success", "result": {"strip": strip.name}}
+
+    if op == "add_image":
+        fp = params.get("filepath")
+        if not fp:
+            return {"status": "error", "message": "filepath is required for add_image."}
+        strip = seq.sequences.new_image(
+            name=params.get("strip_name") or Path(fp).stem,
+            filepath=str(fp),
+            channel=channel,
+            frame_start=frame_start,
+        )
+        dur = int(params.get("duration") or 120)
+        strip.frame_final_duration = dur
+        return {"status": "success", "result": {"strip": strip.name, "duration": dur}}
+
+    if op == "add_text":
+        strip = seq.sequences.new_effect(
+            name=params.get("strip_name") or "TitleText",
+            type="TEXT",
+            channel=channel,
+            frame_start=frame_start,
+            frame_end=frame_start + int(params.get("duration") or 120),
+        )
+        strip.text = str(params.get("text") or "Anatony Studio")
+        strip.font_size = float(params.get("font_size") or 64)
+        return {"status": "success", "result": {"strip": strip.name, "text": strip.text}}
+
+    if op == "delete_strip":
+        sname = str(params.get("strip_name") or "")
+        target = seq.sequences.get(sname)
+        if target is None:
+            return {"status": "error", "message": f"Strip '{sname}' not found."}
+        seq.sequences.remove(target)
+        return {"status": "success", "result": {"deleted": sname}}
+
+    if op == "render_video":
+        out_fp = params.get("filepath") or str(Path(tempfile.gettempdir()) / "annie_vse_render.mp4")
+        Path(out_fp).parent.mkdir(parents=True, exist_ok=True)
+        scene.render.filepath = str(out_fp)
+        scene.render.image_settings.file_format = "FFMPEG"
+        scene.render.ffmpeg.format = "MPEG4"
+        scene.render.ffmpeg.codec = "H264"
+        bpy.ops.render.render(animation=True)
+        return {"status": "success", "result": {"filepath": str(out_fp)}}
+
+    return {"status": "error", "message": f"Unknown vse_op '{op}'."}
+
+
 _HANDLERS = {
     "ping": _cmd_ping,
     "get_scene_info": _cmd_get_scene_info,
@@ -627,6 +722,7 @@ _HANDLERS = {
     "render": _cmd_render_scene,
     "get_viewport_screenshot": _cmd_get_viewport_screenshot,
     "export_scene": _cmd_export_scene,
+    "vse_edit": _cmd_vse_edit,
 }
 
 

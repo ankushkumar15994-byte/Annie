@@ -584,6 +584,71 @@ def write_file(path: str, name: str = "", content: str = "",
         return f"Could not write file: {e}"
 
 
+def replace_text_in_file(
+    path: str,
+    name: str = "",
+    old_text: str = "",
+    new_text: str = "",
+    replace_all: bool = True,
+    open_after: bool = False,
+) -> str:
+    """Surgically replace text inside a code, Markdown, text, or .docx Word file."""
+    if not old_text:
+        return "Specify old_text to replace."
+    try:
+        base = _resolve_path(path)
+        target = (base / name) if name else base
+        if not _is_safe_path(target):
+            return f"Access denied: {target}"
+        if not target.exists():
+            return f"File not found: {target}"
+
+        if target.suffix.lower() == ".docx":
+            docx_mod = _load_docx_module()
+            prev_bytes = target.read_bytes()
+            doc = docx_mod.Document(str(target))
+            replaced = 0
+            for p in doc.paragraphs:
+                if old_text in p.text:
+                    p.text = p.text.replace(old_text, new_text) if replace_all else p.text.replace(old_text, new_text, 1)
+                    replaced += 1
+                    if not replace_all:
+                        break
+            if replaced == 0:
+                for table in getattr(doc, "tables", []):
+                    for row in table.rows:
+                        for cell in row.cells:
+                            if old_text in cell.text:
+                                cell.text = cell.text.replace(old_text, new_text) if replace_all else cell.text.replace(old_text, new_text, 1)
+                                replaced += 1
+                                if not replace_all:
+                                    break
+                        if replaced and not replace_all:
+                            break
+                    if replaced and not replace_all:
+                        break
+            if replaced == 0:
+                return f"Text not found in {target.name}."
+            doc.save(str(target))
+            push_undo(f"edited {target.name}", _undo_write_bytes(target, prev_bytes))
+            if open_after:
+                _open_in_default_app(target)
+            return f"Edited Word document ({replaced} block(s) updated): {target}"
+
+        prev_text = target.read_text(encoding="utf-8", errors="ignore")
+        if old_text not in prev_text:
+            return f"Text not found in {target.name}."
+        updated = prev_text.replace(old_text, new_text) if replace_all else prev_text.replace(old_text, new_text, 1)
+        count = prev_text.count(old_text) if replace_all else 1
+        target.write_text(updated, encoding="utf-8")
+        push_undo(f"edited {target.name}", _undo_write(target, prev_text))
+        if open_after:
+            _open_in_default_app(target)
+        return f"Edited {target.name} ({count} occurrence(s) replaced): {target}"
+    except Exception as e:
+        return f"Could not edit file: {e}"
+
+
 def find_files(name: str = "", extension: str = "",
                path: str = "home", max_results: int = 20) -> str:
     try:
@@ -928,6 +993,16 @@ def file_controller(
                 open_after=open_after,
             )
 
+        elif action in ("replace_text", "edit_file"):
+            return replace_text_in_file(
+                path,
+                name=name,
+                old_text=str(params.get("old_text", "") or ""),
+                new_text=str(params.get("new_text", "") or ""),
+                replace_all=bool(params.get("replace_all", True)),
+                open_after=open_after,
+            )
+
         elif action == "download":
             return download_file(
                 url=params.get("url", ""),
@@ -969,8 +1044,8 @@ def file_controller(
 TOOL = {
     "name": "file_controller",
     "description": (
-        "Manages files, folders, and Microsoft Word (.docx) documents: list, create, create_docx, open_file, "
-        "delete, move, copy, rename, read, write, download, find, disk usage. "
+        "Manages and edits files, folders, and Microsoft Word (.docx) documents: list, create, create_docx, open_file, "
+        "delete, move, copy, rename, read, write, replace_text (surgical edit in code/text/.docx), download, find, disk usage. "
         "When name ends with .docx (or action='create_docx'), automatically generates a valid formatted Word .docx file via python-docx "
         "and can open it directly in Microsoft Word when open_after=true."
     ),
@@ -979,7 +1054,7 @@ TOOL = {
         "properties": {
             "action": {
                 "type": "STRING",
-                "description": "list | create_file | create_docx | open_file | create_folder | delete | move | copy | rename | read | write | download | find | largest | disk_usage | organize_desktop | info"
+                "description": "list | create_file | create_docx | open_file | create_folder | delete | move | copy | rename | read | write | replace_text | download | find | largest | disk_usage | organize_desktop | info"
             },
             "path": {
                 "type": "STRING",
@@ -1008,6 +1083,18 @@ TOOL = {
             "append": {
                 "type": "BOOLEAN",
                 "description": "If true with action='write', appends content to existing file/.docx"
+            },
+            "old_text": {
+                "type": "STRING",
+                "description": "Exact existing text to replace when action='replace_text'"
+            },
+            "new_text": {
+                "type": "STRING",
+                "description": "Replacement text when action='replace_text'"
+            },
+            "replace_all": {
+                "type": "BOOLEAN",
+                "description": "Replace all occurrences (default true) when action='replace_text'"
             },
             "name": {
                 "type": "STRING",

@@ -61,9 +61,10 @@ function selectToolsForPrompt(openAITools: any[], lowerPrompt: string, limit = 2
   if (openAITools.length <= limit) return openAITools
 
   const promptWords = new Set(lowerPrompt.split(/[^a-z0-9_]+/).filter((w) => w.length >= 2))
-  const alwaysUseful = new Set(['screen_process', 'send_message', 'file_controller', 'open_app', 'web_search', 'internet_learn', 'system_status', 'system_command', 'blender_mcp'])
+  const alwaysUseful = new Set(['screen_process', 'send_message', 'file_controller', 'media_editor', 'open_app', 'web_search', 'internet_learn', 'system_status', 'system_command', 'blender_mcp'])
   const msgHints = /\b(whatsapp|watsap|telegram|discord|message|send|photo|picture|selfie|camera|screenshot)\b/i.test(lowerPrompt)
   const docHints = /\b(docx|word|document|doc|create|file|write|folder|pdf|save|desktop|documents)\b/i.test(lowerPrompt)
+  const editHints = /\b(edit|trim|cut|merge|concat|crop|resize|rotate|flip|filter|blur|sharpen|grayscale|sepia|speed|slow|fast|watermark|collage|gif|mute|audio|music|overlay|text|compress|convert|replace|fix|refactor|video|photo|image)\b/i.test(lowerPrompt)
 
   const scored = openAITools.map((t, idx) => {
     const fn = t.function || {}
@@ -73,6 +74,7 @@ function selectToolsForPrompt(openAITools: any[], lowerPrompt: string, limit = 2
     if (alwaysUseful.has(name)) score += 3
     if (msgHints && (name === 'send_message' || name === 'screen_process' || name === 'open_app')) score += 20
     if (docHints && (name === 'file_controller' || name === 'file_processor' || name === 'open_app')) score += 20
+    if (editHints && (name === 'media_editor' || name === 'file_processor' || name === 'file_controller' || name === 'blender_mcp')) score += 22
     for (const w of promptWords) {
       if (name.includes(w)) score += 8
       else if (desc.includes(w)) score += 2
@@ -202,7 +204,11 @@ You have direct access to 55+ live PC automation, internet research, cybersecuri
 - Blender 3D MCP (blender_mcp): full live MCP bridge to Blender (127.0.0.1:9876 + headless fallback). You can detect/install the addon, launch Blender automatically, inspect scenes/objects, create/modify/delete 3D meshes, lights & cameras, apply PBR/emission materials, run lighting presets, capture viewport previews, render Cycles/EEVEE images, export GLB/FBX/OBJ/STL, and run ANY arbitrary \`bpy\` Python script (\`action='execute_code'\`) to model, rig, shade, or animate freely in Blender!
 - Project Deep-Vocal (voice_matrix) & audio_matrix: James Spader DSP vocal warp & MCU soundboard.
 - Workspace & Cyber (workspace_matrix, war_room, desktop_control, macro_protocol, network_auditor, network_scanner, airspace_sentinel, sentry_protocol, biometric_sentinel).
-- Automation & DevOps (ghost_pilot, computer_control, computer_settings, system_command, system_utility, process_manager, git_sentinel, dev_agent, code_helper, cloud_watchtower, workspace_recall, file_controller, file_processor, purge_protocol, clipboard_control, screen_mind_read, optical_hud, omni_telepathy, android_bridge, send_message, video_player, youtube_video, media_controller, meeting_scribe, weather_report, game_updater, open_app, reminder, quick_timer, save_memory, recall_memory, undo).
+- Automation & DevOps (ghost_pilot, computer_control, computer_settings, system_command, system_utility, process_manager, git_sentinel, dev_agent, code_helper, cloud_watchtower, workspace_recall, file_controller, file_processor, media_editor, purge_protocol, clipboard_control, screen_mind_read, optical_hud, omni_telepathy, android_bridge, send_message, video_player, youtube_video, media_controller, meeting_scribe, weather_report, game_updater, open_app, reminder, quick_timer, save_memory, recall_memory, undo).
+- Full Media & File Editing (media_editor + file_controller + blender_mcp):
+  * For video editing (trim, merge, speed, 9:16/16:9/1:1 crop, resize, rotate/flip, filters, text overlay, audio mute/replace/mix, GIF, compress), audio editing (trim, merge, convert, volume, speed, fade), and image editing (crop, resize, rotate/flip, filters, text, watermark, collage, convert), call media_editor directly!
+  * For surgical edits inside code, text, Markdown, or Word .docx files, call file_controller(action='replace_text', path=..., old_text=..., new_text=...).
+  * For Blender Video Sequence Editor (VSE) timeline editing, call blender_mcp(action='vse_edit', vse_op=...).
 - WhatsApp / Messaging Photos & Media: When the user asks to take a picture/photo/selfie (or screenshot) and send it via WhatsApp or Telegram, call send_message(receiver=..., platform='whatsapp', capture_camera=true) (or capture_screen=true), OR pass media_path returned by screen_process. NEVER pass fake text like "live photo send" in message_text—leave message_text empty unless the user asked for a caption!
 - Word (.docx) Documents (file_controller): When asked to create or edit a Microsoft Word (.docx) file, call file_controller(action='create_docx', path='desktop' or 'documents', name='filename.docx', content='...', open_after=true). It generates a real formatted .docx via python-docx (supporting # headings, - bullets, 1. lists, **bold**) and can open it directly in Word.
 RULE: Whenever the user asks about live information, internet topics, workstation actions, or stored memories, CALL the appropriate tool immediately and give a complete, accurate final answer based on its output.`
