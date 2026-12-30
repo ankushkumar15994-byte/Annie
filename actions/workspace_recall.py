@@ -95,7 +95,7 @@ def remember(content: str, category: str = "general", source: str = "user_input"
                 (now_t, now_utc, category.lower().strip(), source.strip(), clean, meta_json)
             )
             mem_id = cur.lastrowid
-        return f"Memory stored in Ultron Neural Archive [ID #{mem_id} | Category: {category}]: '{clean[:80]}...'"
+        return f"Memory stored in Anatony Neural Archive [ID #{mem_id} | Category: {category}]: '{clean[:80]}...'"
     finally:
         conn.close()
 
@@ -223,7 +223,7 @@ def recent_memories(limit: int = 10) -> str:
         )
         rows = cur.fetchall()
         if not rows:
-            return "Ultron Neural Archive is currently empty. Use 'remember' or 'snapshot' to begin indexing."
+            return "Anatony Neural Archive is currently empty. Use 'remember' or 'snapshot' to begin indexing."
 
         lines = [
             f"🧠 RECENT WORKSPACE ARCHIVE — Last {len(rows)} entries:",
@@ -255,7 +255,7 @@ def memory_stats() -> str:
         cat_breakdown = ", ".join(f"{c}: {n}" for c, n in cur.fetchall())
 
         return (
-            f"🧠 ULTRON NEURAL ARCHIVE METRICS:\n"
+            f"🧠 ANATONY NEURAL ARCHIVE METRICS:\n"
             f"• Total Indexed Memories: {total_count}\n"
             f"• Categories:             {total_cats} ({cat_breakdown or 'None'})\n"
             f"• Storage Footprint:       {db_size_kb:.1f} KB (Local SQLite FTS5)\n"

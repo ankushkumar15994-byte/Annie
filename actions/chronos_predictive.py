@@ -192,13 +192,13 @@ def get_predictive_briefing() -> str:
 
     # Predictive Intent Guidance
     if focus_duration_mins >= 90:
-        lines.append("[REC] Ultron Recommendation: Continuous focus threshold exceeded. Recommend a 5-minute cognitive reset.")
+        lines.append("[REC] Anatony Recommendation: Continuous focus threshold exceeded. Recommend a 5-minute cognitive reset.")
     elif proc_cat == "Gaming" and not _OVERDRIVE_ACTIVE:
-        lines.append("[REC] Ultron Recommendation: Gaming workload detected. Say 'Ultron engage Overdrive' to optimize performance.")
+        lines.append("[REC] Anatony Recommendation: Gaming workload detected. Say 'Anatony engage Overdrive' to optimize performance.")
     elif proc_cat == "Development":
-        lines.append("[REC] Ultron Recommendation: Development matrix active. Background sentry protocols standing by.")
+        lines.append("[REC] Anatony Recommendation: Development matrix active. Background sentry protocols standing by.")
     else:
-        lines.append("[REC] Ultron Status: Workstation nominal. All predictive telemetry synchronized.")
+        lines.append("[REC] Anatony Status: Workstation nominal. All predictive telemetry synchronized.")
 
     return "\n".join(lines)
 

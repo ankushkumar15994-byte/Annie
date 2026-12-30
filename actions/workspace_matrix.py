@@ -415,7 +415,7 @@ def orchestrate_workspace(
     target_project = project_path or str(_BASE_DIR)
 
     lines = [
-        f"[+] ULTRON WORKSPACE MATRIX // {title}",
+        f"[+] ANATONY WORKSPACE MATRIX // {title}",
         "=" * 60,
     ]
 
@@ -503,7 +503,7 @@ def list_workspace_presets() -> str:
     """Format and return all available workspace presets."""
     presets = _load_presets()
     lines = [
-        "[+] ULTRON WORKSPACE PRESET REGISTRY",
+        "[+] ANATONY WORKSPACE PRESET REGISTRY",
         "=" * 60,
     ]
     for key, data in presets.items():
@@ -556,7 +556,7 @@ def save_workspace_preset(
     presets[clean_name] = new_preset
     ok = _save_presets(presets)
     if ok:
-        return f"Successfully saved preset '{clean_name}'. You can activate it anytime with 'Ultron, switch to {clean_name} mode'."
+        return f"Successfully saved preset '{clean_name}'. You can activate it anytime with 'Anatony, switch to {clean_name} mode'."
     return f"Failed to persist preset '{clean_name}'."
 
 

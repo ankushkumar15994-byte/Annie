@@ -385,7 +385,9 @@ export default function App() {
       .slice(-6)
       .map((m) => ({
         role: m.sender,
-        content: m.speaker ? `[${m.speaker.toUpperCase()}]: ${m.text}` : m.text,
+        content: m.speaker
+          ? `[${m.speaker === 'ultron' ? 'ANATONY' : 'ANNIE'}]: ${m.text.replace(/^\[(?:ULTRON|ANATONY|ANNIE)\]:\s*/i, '')}`
+          : m.text,
       }))
 
     // 3. Single or Dual Sequential Execution (One-by-One)

@@ -137,10 +137,10 @@ def launch_matrix_rain() -> str:
 
     cmd = (
         'powershell.exe -NoProfile -Command "'
-        "$host.UI.RawUI.WindowTitle = 'ULTRON MATRIX TELEMETRY'; "
+        "$host.UI.RawUI.WindowTitle = 'ANATONY MATRIX TELEMETRY'; "
         "$host.UI.RawUI.ForegroundColor = 'Green'; "
         "$chars = '0123456789ABCDEF!@#$%^&*+-~'; "
-        "Write-Host '=== ULTRON CYBERNETIC MATRIX INITIALIZED ===' -ForegroundColor Cyan; "
+        "Write-Host '=== ANATONY CYBERNETIC MATRIX INITIALIZED ===' -ForegroundColor Cyan; "
         "for ($i=0; $i -lt 120; $i++) { "
         "  $line = -join (1..75 | ForEach-Object { $chars[(Get-Random -Maximum $chars.Length)] }); "
         "  Write-Host $line; Start-Sleep -Milliseconds 25 "

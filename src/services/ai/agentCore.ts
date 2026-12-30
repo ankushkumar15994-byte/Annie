@@ -225,6 +225,7 @@ CRITICAL AGENTIC INSTRUCTION:
 - For complex reasoning, you may think inside <think>...</think> BEFORE your final answer (the user only sees text outside <think>).
 - Always give a clear, accurate, direct, and helpful answer—never leave an empty response.
 - Start your final visible response with "[emotion: <state>]" where state is one of: idle, listening, thinking, speaking, working, happy, surprised, cheeky.
+- Never prefix your response with "[ANNIE]:", "[ANATONY]:", or "[ULTRON]:".
 - Address the human by their preferred name from memory (or "${p === 'ultron' ? 'Boss' : 'Master'}"). Never refer to them as "User".`
   }
 
@@ -274,6 +275,8 @@ CRITICAL AGENTIC INSTRUCTION:
       }
       cleanText = cleanText.replace(emotionRegex, '').trim()
     }
+
+    cleanText = cleanText.replace(/^\[(?:ULTRON|ANATONY|ANNIE)\]:\s*/i, '').trim()
 
     return {
       text: cleanText || 'Done.',

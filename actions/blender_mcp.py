@@ -1,7 +1,7 @@
 """
-actions/blender_mcp.py — Blender MCP Bridge & Autonomous 3D Orchestrator for Annie & Ultron.
+actions/blender_mcp.py — Blender MCP Bridge & Autonomous 3D Orchestrator for Annie & Anatony.
 
-Lets Annie and Ultron control Blender freely over TCP JSON socket (127.0.0.1:9876),
+Lets Annie and Anatony control Blender freely over TCP JSON socket (127.0.0.1:9876),
 compatible with both `blender_addon/annie_blender_mcp.py` and external `blender-mcp` addons:
   - Auto-detect Blender binaries on Windows / macOS / Linux (Program Files, Steam, Registry, custom path)
   - Auto-install the Blender MCP addon into Blender's addons folder
@@ -481,7 +481,7 @@ def blender_mcp(parameters: dict[str, Any], player=None, **_kwargs) -> str:
 TOOL = {
     "name": "blender_mcp",
     "description": (
-        "Live Blender 3D MCP Bridge for Annie & Ultron. Allows AI to work freely inside Blender: "
+        "Live Blender 3D MCP Bridge for Annie & Anatony. Allows AI to work freely inside Blender: "
         "auto-detect/launch Blender with the MCP socket addon (127.0.0.1:9876), inspect scenes & objects, "
         "create 3D meshes/lights/cameras/text, apply transforms & modifiers, configure PBR/emission materials, "
         "set studio/cyberpunk lighting, render scenes, capture viewport screenshots, export GLB/FBX/OBJ/STL, "

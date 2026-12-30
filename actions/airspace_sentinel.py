@@ -287,7 +287,7 @@ def whitelist_device(address: str, name: str = "") -> str:
     }
     registry["whitelist"] = whitelist
     _save_registry(registry)
-    return f"Device '{name or clean_addr}' [{clean_addr}] has been added to Ultron's Trusted Airspace Whitelist."
+    return f"Device '{name or clean_addr}' [{clean_addr}] has been added to Anatony's Trusted Airspace Whitelist."
 
 
 def airspace_sentinel(parameters: dict, player=None, **kwargs) -> str:

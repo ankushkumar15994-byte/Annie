@@ -216,7 +216,7 @@ def play_cinematic_boot() -> str:
 def list_available_sfx() -> str:
     """Returns catalog of available sci-fi sound effects."""
     lines = [
-        "🔊 ULTRON SCI-FI AUDIO MATRIX CATALOG",
+        "🔊 ANATONY SCI-FI AUDIO MATRIX CATALOG",
         "─" * 45,
         "PROCEDURAL SOUND GENERATORS:",
         "  • repulsor / charge   — Iron Man / Ultron ion charging whine",
@@ -227,7 +227,7 @@ def list_available_sfx() -> str:
         "  • glitch / matrix     — High-speed cybernetic data stream burst",
         "  • power_down          — Descending systems deactivation whine",
         "─" * 45,
-        "Say 'Ultron, play sound <name>' or 'Ultron, soundboard alarm' to trigger.",
+        "Say 'Anatony, play sound <name>' or 'Ultron, soundboard alarm' to trigger.",
     ]
     return "\n".join(lines)
 
@@ -268,7 +268,7 @@ def audio_matrix_handler(parameters: dict, player=None, **kwargs) -> str:
             save_ultron_voice_warp(new_state)
             status_text = "ENGAGED (Metallic Vibranium Resonance Active)" if new_state else "BYPASSED (Standard Speech Output)"
             play_sound_async("sonar" if new_state else "power_down")
-            return f"MCU Ultron Movie Voice Warp: {status_text}."
+            return f"Anatony Sovereign Voice Warp: {status_text}."
 
         elif action in ("list", "catalog", "sounds"):
             return list_available_sfx()

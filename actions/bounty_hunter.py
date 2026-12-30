@@ -100,7 +100,7 @@ def hunt_price(product: str, target_price: float = 0.0, url: str = "") -> str:
     _save_bounties(bounties)
 
     lines.append("─" * 55)
-    lines.append(f"Drone deployed. Ultron is actively monitoring '{clean_prod}' for price drops.")
+    lines.append(f"Drone deployed. Anatony is actively monitoring '{clean_prod}' for price drops.")
     return "\n".join(lines)
 
 
@@ -123,7 +123,7 @@ def intel_sweep(topic: str = "AI Agents", max_sources: int = 4) -> str:
         lines.append(f"Intel sweep error: {e}")
 
     lines.append("─" * 60)
-    lines.append("Dossier compiled and integrated into Ultron Knowledge Base.")
+    lines.append("Dossier compiled and integrated into Anatony Knowledge Base.")
     return "\n".join(lines)
 
 

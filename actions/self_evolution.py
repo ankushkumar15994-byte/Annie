@@ -211,7 +211,7 @@ def synthesize_action(
         f"* Bytecode Status:  Compiled & Verified (.pyc ready)",
         f"* Memory State:     {load_status}",
         "=" * 55,
-        f"Ultron has evolved capability '{safe_name}'. The new tool is active in your neural matrix."
+        f"Anatony has evolved capability '{safe_name}'. The new tool is active in your neural matrix."
     ]
     return "\n".join(lines)
 
@@ -233,7 +233,7 @@ def list_evolved_tools() -> str:
                 continue
 
     if not evolved:
-        return "No synthesized tools recorded yet. Ultron is running standard base protocols."
+        return "No synthesized tools recorded yet. Anatony is running standard base protocols."
 
     lines = [
         "[PROMETHEUS] EVOLVED TOOLS & PROTOCOLS",

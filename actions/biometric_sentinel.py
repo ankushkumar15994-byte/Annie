@@ -142,7 +142,7 @@ def authenticate_user(lock_on_intruder: bool = True) -> str:
     if not meta_file.exists():
         return (
             "No Boss biometric profile found on this system. "
-            "Say 'Ultron, enroll my face' or call biometric_sentinel with action='enroll' first."
+            "Say 'Anatony, enroll my face' or call biometric_sentinel with action='enroll' first."
         )
 
     # Load enrolled templates

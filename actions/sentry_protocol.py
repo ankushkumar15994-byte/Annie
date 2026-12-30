@@ -234,7 +234,7 @@ def _sentry_worker(player=None):
             # Save snapshot
             if intruder_frame is not None and _CV2:
                 # Add HUD watermark
-                header_text = f"ULTRON SENTRY BREACH | {timestamp_str} | {breach_reason}"
+                header_text = f"ANATONY SENTRY BREACH | {timestamp_str} | {breach_reason}"
                 cv2.putText(intruder_frame, header_text, (20, 35),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 0, 255), 2)
                 cv2.imwrite(str(photo_path), intruder_frame)
@@ -255,7 +255,7 @@ def _sentry_worker(player=None):
             # Telegram Alert
             if photo_path.exists():
                 caption = (
-                    f"ULTRON SENTRY PROTOCOL ALERT\n"
+                    f"ANATONY SENTRY PROTOCOL ALERT\n"
                     f"Workstation perimeter breach detected!\n"
                     f"Reason: {breach_reason}\n"
                     f"Action: Workstation locked via Windows API\n"
