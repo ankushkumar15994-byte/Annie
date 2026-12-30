@@ -46,7 +46,7 @@ async def _lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Annie + Ultron Unified AI Backend", lifespan=_lifespan)
+app = FastAPI(title="Annie + Anatony Unified AI Backend", lifespan=_lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -341,7 +341,7 @@ INLINE_TOOLS: list[dict] = [
     {
         "name": "undo",
         "description": (
-            "Reverse the last reversible change Ultron/Annie made to the PC (moved/written files, "
+            "Reverse the last reversible change Anatony/Annie made to the PC (moved/written files, "
             "volume, brightness, settings). Use action='undo' or action='list'."
         ),
         "parameters": {
@@ -466,9 +466,9 @@ async def transcribe_audio(
             return any("\u0600" <= ch <= "\u06ff" for ch in s)
 
         def do_transcribe():
-            hi_prompt = "नमस्ते एनी और अल्ट्रॉन, आज क्या काम है?"
-            auto_prompt = "Annie, Ultron, WhatsApp, Blender. नमस्ते एनी और अल्ट्रॉन।"
-            initial_p = hi_prompt if lang_arg == "hi" else (auto_prompt if lang_arg is None else "Annie, Ultron.")
+            hi_prompt = "नमस्ते एनी और अनाटोनी, आज क्या काम है?"
+            auto_prompt = "Annie, Anatony, WhatsApp, Blender. नमस्ते एनी और अनाटोनी।"
+            initial_p = hi_prompt if lang_arg == "hi" else (auto_prompt if lang_arg is None else "Annie, Anatony.")
             segments, info = w_model.transcribe(
                 tmp_path,
                 beam_size=1,
@@ -523,7 +523,7 @@ async def transcribe_audio(
                     best_of=1,
                     temperature=0.0,
                     language="en",
-                    initial_prompt="Annie and Ultron.",
+                    initial_prompt="Annie and Anatony.",
                     vad_filter=True,
                     vad_parameters={"min_silence_duration_ms": 150, "speech_pad_ms": 300},
                     condition_on_previous_text=False,
@@ -993,7 +993,7 @@ async def ultron_plugins_toggle(req: Request):
 async def ultron_config_get():
     cfg = cfg_mgr.load_api_keys()
     return {
-        "assistant_name": cfg.get("assistant_name", "Annie / Ultron"),
+        "assistant_name": cfg.get("assistant_name", "Annie / Anatony"),
         "ai_provider": cfg.get("ai_provider", cfg.get("provider", "gemini")),
         "ai_model": cfg.get("ai_model", cfg.get("model", "gemini-flash-latest")),
         "has_gemini_key": bool(cfg.get("gemini_api_key")),

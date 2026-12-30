@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#06070a">
-  <title>Ultron // Tactical Remote</title>
+  <title>Anatony // Tactical Remote</title>
   <script src="/static/crypto.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -654,7 +654,7 @@
       </span>
     </div>
 
-    <button class="hud-toggle-btn" id="hud-btn" onclick="toggleAvatarDeck()" title="Toggle Ultron Face HUD">HUD</button>
+    <button class="hud-toggle-btn" id="hud-btn" onclick="toggleAvatarDeck()" title="Toggle Anatony Face HUD">HUD</button>
   </header>
 
   <!-- Ultron Cybernetic Avatar Deck -->
@@ -676,12 +676,12 @@
     <button class="action-chip priority" onclick="remotePC('lock')">🔒 Lock PC</button>
     <button class="action-chip" onclick="remotePC('play_pause')">⏯️ Play/Pause</button>
     <button class="action-chip" onclick="remotePC('mute')">🔇 Mute PC</button>
-    <button class="action-chip" onclick="sendQuick('Ultron, aaj mere coding ka man hai')">💻 Coding Matrix</button>
-    <button class="action-chip" onclick="sendQuick('Ultron, gaming mode on karo')">🎮 Gaming Overclock</button>
-    <button class="action-chip" onclick="sendQuick('Ultron, cyber security audit mode')">🛡️ Cyber Audit</button>
-    <button class="action-chip" onclick="sendQuick('Ultron, aaj padhai karni hai')">📚 Research Matrix</button>
-    <button class="action-chip" onclick="sendQuick('Ultron, chill mode / movie dekhni hai')">🎬 Chill Mode</button>
-    <button class="action-chip" onclick="sendQuick('Ultron, system status')">⚡ Status Audit</button>
+    <button class="action-chip" onclick="sendQuick('Anatony, aaj mere coding ka man hai')">💻 Coding Matrix</button>
+    <button class="action-chip" onclick="sendQuick('Anatony, gaming mode on karo')">🎮 Gaming Overclock</button>
+    <button class="action-chip" onclick="sendQuick('Anatony, cyber security audit mode')">🛡️ Cyber Audit</button>
+    <button class="action-chip" onclick="sendQuick('Anatony, aaj padhai karni hai')">📚 Research Matrix</button>
+    <button class="action-chip" onclick="sendQuick('Anatony, chill mode / movie dekhni hai')">🎬 Chill Mode</button>
+    <button class="action-chip" onclick="sendQuick('Anatony, system status')">⚡ Status Audit</button>
   </nav>
 
   <!-- Directives Chat Stream -->
@@ -694,7 +694,7 @@
     <button class="btn-attach" type="button" onclick="toggleClipboardModal(true)" title="Sync PC Clipboard">📋</button>
     <label class="btn-attach" for="file-inp" title="Send file to PC">📎</label>
     <input type="file" id="file-inp" multiple accept="*/*" style="display:none">
-    <input id="inp" placeholder="Command Ultron workstation…" autocomplete="off">
+    <input id="inp" placeholder="Command Anatony workstation…" autocomplete="off">
     <button id="mic-btn" onclick="doMic()" title="Voice command">🎤</button>
     <button class="btn btn-wake" id="wake" onclick="doWake()">WAKE</button>
     <button class="btn btn-send" onclick="doSend()">SEND</button>
@@ -708,7 +708,7 @@
         <button class="t-modal-close" onclick="toggleClipboardModal(false)">✕</button>
       </div>
       <div class="t-modal-body">
-        <div style="font-size:11px; color:var(--text-dim)">Shared buffer between this phone and Ultron PC:</div>
+        <div style="font-size:11px; color:var(--text-dim)">Shared buffer between this phone and Anatony PC:</div>
         <textarea id="clip-text" class="t-input-area" placeholder="Loading PC clipboard…"></textarea>
         <div class="t-btn-row">
           <button class="t-btn cyan" onclick="fetchPCClipboard()">🔄 Read PC</button>
@@ -898,7 +898,7 @@
         _phoneSpkUnlocked = true;
         const pill = document.getElementById('spk-pill');
         pill.className = 'spk-pill active';
-        document.getElementById('spk-label').textContent = '🔊 ULTRON AUDIO SYNC';
+        document.getElementById('spk-label').textContent = '🔊 ANATONY AUDIO SYNC';
         const mSpk = document.getElementById('m-spk');
         if (mSpk) mSpk.textContent = 'DUAL ACTIVE';
         if (userAction) {
@@ -922,7 +922,7 @@
         .replace(/```[\s\S]*?```/g, '')
         .replace(/`([^`]+)`/g, '$1')
         .replace(/[*_~#>|]/g, '')
-        .replace(/^(?:ultron|jarvis|assistant|system)\s*:\s*/i, '')
+        .replace(/^(?:anatony|ultron|jarvis|assistant|system)\s*:\s*/i, '')
         .trim();
       if (!clean) return;
 
@@ -977,7 +977,7 @@
         .replace(/```[\s\S]*?```/g, '')
         .replace(/`([^`]+)`/g, '$1')
         .replace(/[*_~#>|]/g, '')
-        .replace(/^(?:ultron|jarvis|assistant|system)\s*:\s*/i, '')
+        .replace(/^(?:anatony|ultron|jarvis|assistant|system)\s*:\s*/i, '')
         .trim();
       if (!clean) return;
 
@@ -1133,7 +1133,7 @@
       const isUltron = (speaker === 'ultron' || speaker === 'jarvis');
       if (isUltron) {
         d.className = 'msg msg-j';
-        d.innerHTML = `<div class="lbl">ULTRON PRIME // COGNITIVE NODE</div>${esc(text)}`;
+        d.innerHTML = `<div class="lbl">ANATONY PRIME // COGNITIVE NODE</div>${esc(text)}`;
       } else {
         d.className = 'msg msg-u';
         d.innerHTML = `<div class="lbl">OPERATOR // COMMANDER</div>${esc(text)}`;
@@ -1158,7 +1158,7 @@
       if (navigator.vibrate) navigator.vibrate(25);
       unlockAudio(true);
       doWake();
-      toast('Ping Transmitted to Ultron');
+      toast('Ping Transmitted to Anatony');
     }
 
     function toggleAvatarDeck() {
@@ -1245,10 +1245,10 @@
           const dlUrl = `/uploads/${encodeURIComponent(savedName)}?token=${encodeURIComponent(_authToken)}`;
           if (bar) { bar.style.width = '100%'; bar.style.background = 'var(--green)'; }
           if (st) { st.textContent = '✓'; st.className = 'fc-status done'; }
-          if (lbl) lbl.textContent = 'STORED IN ULTRON UPLOADS';
+          if (lbl) lbl.textContent = 'STORED IN ANATONY UPLOADS';
           if (meta) meta.insertAdjacentHTML('beforeend',
             `<a class="fc-dl" href="${dlUrl}" download="${esc(savedName)}">⬇ Download back</a>`);
-          toast('File Transferred to Ultron');
+          toast('File Transferred to Anatony');
         } else {
           let errMsg = 'Upload failed';
           try { errMsg = JSON.parse(xhr.responseText).error || errMsg; } catch {}

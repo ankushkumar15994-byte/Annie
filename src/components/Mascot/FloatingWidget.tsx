@@ -165,7 +165,7 @@ export const FloatingWidget: React.FC<FloatingWidgetProps> = ({
               : 'text-slate-400 hover:text-red-200'
           }`}
         >
-          Ultron
+          Anatony
         </button>
       </div>
 
@@ -186,7 +186,7 @@ export const FloatingWidget: React.FC<FloatingWidgetProps> = ({
             {speechText
               ? parseMediaTags(speechText)
               : activeSpeaker === 'ultron'
-                ? 'Ultron online. Command me.'
+                ? 'Anatony online. Command me.'
                 : 'Hey master! Ready for work!'}
           </span>
         </span>
@@ -322,7 +322,7 @@ export const FloatingWidget: React.FC<FloatingWidgetProps> = ({
               pendingAttachments.length > 0
                 ? 'Ask about upload...'
                 : activeSpeaker === 'ultron'
-                ? 'Ask Ultron...'
+                ? 'Ask Anatony...'
                 : 'Ask Annie...'
             }
             className="w-full bg-transparent text-xs text-slate-100 placeholder-slate-500 focus:outline-none px-1.5 font-sans"

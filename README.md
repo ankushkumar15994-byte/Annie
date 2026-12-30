@@ -1,6 +1,6 @@
-# Annie & Ultron — Dual-AI Desktop Companion & Workstation OS
+# Annie & Anatony — Dual-AI Desktop Companion & Workstation OS
 
-A Windows-first Electron + React + Python agentic desktop assistant featuring **two distinct AI characters** (**Annie** and **Ultron**), low-latency bilingual speech recognition (**English & Hindi**), multimodal file/video understanding, workstation automation, and live **Blender 3D MCP** control.
+A Windows-first Electron + React + Python agentic desktop assistant featuring **two distinct AI characters** (**Annie** and **Anatony**), low-latency bilingual speech recognition (**English & Hindi**), multimodal file/video understanding, workstation automation, and live **Blender 3D MCP** control.
 
 ---
 
@@ -8,13 +8,13 @@ A Windows-first Electron + React + Python agentic desktop assistant featuring **
 
 - **Dual-Character Interactive Stage (`src/App.tsx`, `src/components/Mascot/`)**
   - Floating chibi widget (`320x380`) with expandable full-stage UI (`640x760`) and holographic HUD (`HolographicHUD`, `UltronCommandCenter`).
-  - Address **Annie** directly, command **Ultron** directly, or ask **both** to speak sequentially one by one with distinct voices and avatars.
+  - Address **Annie** directly, command **Anatony** directly, or ask **both** to speak sequentially one by one with distinct voices and avatars.
   - Structured Gemini/ChatGPT-style Markdown answers with **GFM** tables, syntax-aware copy, and **KaTeX** math rendering.
 
 - **Low-Latency Bilingual Voice Engine (`stt_server.py`, `src/services/voice/voiceEngine.ts`)**
   - Local CUDA **Faster-Whisper** (`small`, `float16` with CPU fallback) on port `8055` supporting **English, Hindi (Devanagari), and Hinglish**.
-  - RMS Voice Activity Detection (VAD), strict wake-word filtering (`Annie` / `Ultron`) to ignore unrelated room conversations, and immediate `"stop"` / `"ruko"` barge-in interruption.
-  - Distinct speech synthesis: fast **gTTS** / neural speech for Annie and local **SAPI5 + Deep-Vocal DSP Warp** (`core/tts.py`) for Ultron.
+  - RMS Voice Activity Detection (VAD), strict wake-word filtering (`Annie` / `Anatony`) to ignore unrelated room conversations, and immediate `"stop"` / `"ruko"` barge-in interruption.
+  - Distinct speech synthesis: fast **gTTS** / neural speech for Annie and local **SAPI5 + Deep-Vocal DSP Warp** (`core/tts.py`) for Anatony.
 
 - **Multi-Provider AI Core & Multimodal Uploads (`src/services/ai/agentCore.ts`)**
   - Supports **Google Gemini**, **Groq**, **OpenAI**, and local offline **Ollama** (with automatic service check and model-capability routing).
@@ -41,7 +41,7 @@ Annie/
 ├── dashboard/           # Mobile/web companion server & static HUD assets
 ├── mcp_servers/         # Standalone Blender MCP server & config template
 ├── blender_addon/       # Blender live socket addon (annie_blender_mcp.py)
-├── stt_server.py        # FastAPI unified Whisper STT, TTS, and Ultron tool server (:8055)
+├── stt_server.py        # FastAPI unified Whisper STT, TTS, and Anatony tool server (:8055)
 ├── START_ANNIE.bat      # Windows smart launcher (builds app, starts backend + Electron)
 └── SILENT_START.vbs     # Windowless Windows launcher helper
 ```

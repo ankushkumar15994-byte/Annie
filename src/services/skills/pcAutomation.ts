@@ -464,12 +464,12 @@ export class PCSkills {
     }
 
     // U8. Project Deep-Vocal (James Spader DSP Voice Warp)
-    if (!isQuestionOrCode && /\b(voice warp on|enable ultron voice|ultron voice on|deep vocal on)\b/i.test(lower)) {
+    if (!isQuestionOrCode && /\b(voice warp on|enable (?:ultron|anatony) voice|(?:ultron|anatony) voice on|deep vocal on)\b/i.test(lower)) {
       voiceEngine.setUltronVoiceConfig(true)
       const res = await ultronClient.executeTool('voice_matrix', { action: 'warp', enabled: true })
       return { executed: true, result: `[emotion: cheeky] ${res.result}`, skillName: 'Project Deep-Vocal' }
     }
-    if (!isQuestionOrCode && /\b(voice warp off|disable ultron voice|ultron voice off|normal voice)\b/i.test(lower)) {
+    if (!isQuestionOrCode && /\b(voice warp off|disable (?:ultron|anatony) voice|(?:ultron|anatony) voice off|normal voice)\b/i.test(lower)) {
       voiceEngine.setUltronVoiceConfig(false)
       const res = await ultronClient.executeTool('voice_matrix', { action: 'warp', enabled: false })
       return { executed: true, result: `[emotion: happy] ${res.result}`, skillName: 'Project Deep-Vocal' }

@@ -302,7 +302,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
               className="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-slate-200 focus:outline-none focus:border-pink-500/50 text-xs cursor-pointer"
             >
               <option value="default">Devoted Assistant (Friendly, Loving, Helpful)</option>
-              <option value="ultron">Ultron MCU (James Spader, Boss, Bilingual)</option>
+              <option value="ultron">Anatony (Sovereign AI, Boss, Bilingual)</option>
               <option value="jarvis">Jarvis Protocol (Cold, Logical, Professional)</option>
               <option value="tsundere">Tsundere (Anime Archetype, Bossy but Caring)</option>
               <option value="sarcastic">Sarcastic (Witty, Dry Humor, Roasts you)</option>

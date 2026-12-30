@@ -28,20 +28,20 @@ function detectTargetSpeakers(text: string, currentSpeaker: SpeakerId): SpeakerI
   const annieMatch = text.match(
     /\b(annie|anny|anni|ani|amy|eni|enni|anne|anee|danny)\b|\b(?:hey|ok|hi)\s+any\b|एनी|एनि|ऐनी|आनी|अनी|अन्नी/i
   )
-  const ultronMatch = text.match(/\b(ultron|altron|oltron|ultran|oltran|ultram|altran|electron)\b|अल्ट्रॉन|अल्ट्रोन|अल्त्रोन|अल्ट्रान|अल्ट्रन|उल्ट्रॉन/i)
+  const anatonyMatch = text.match(/\b(anatony|antony|anthony|anatoni|anthoni)\b|अनाटोनी|अनाटनी|एनाटोनी|एंटनी|एंथनी/i)
   const wantsBoth =
     /\b(both of you|you both|both|each other|one by one|dono|ek ek karke)\b/i.test(lower) ||
     /दोनों|एक-एक करके|एक एक करके/.test(text)
 
-  if ((annieMatch && ultronMatch) || wantsBoth) {
-    if (annieMatch && ultronMatch) {
+  if ((annieMatch && anatonyMatch) || wantsBoth) {
+    if (annieMatch && anatonyMatch) {
       const aIdx = annieMatch.index ?? 0
-      const uIdx = ultronMatch.index ?? 0
+      const uIdx = anatonyMatch.index ?? 0
       return uIdx < aIdx ? ['ultron', 'annie'] : ['annie', 'ultron']
     }
     return ['annie', 'ultron']
   }
-  if (ultronMatch) return ['ultron']
+  if (anatonyMatch) return ['ultron']
   if (annieMatch) return ['annie']
   return [currentSpeaker]
 }
@@ -58,7 +58,7 @@ export default function App() {
   const [activeSpeaker, setActiveSpeaker] = useState<SpeakerId>('annie')
   const [annieState, setAnnieState] = useState<MascotState>('idle')
   const [ultronState, setUltronState] = useState<MascotState>('idle')
-  const [speechText, setSpeechText] = useState('Annie & Ultron ready! Say a name or "both"!')
+  const [speechText, setSpeechText] = useState('Annie & Anatony ready! Say a name or "both"!')
   const [audioLevel, setAudioLevel] = useState(0)
   const [activeTask, setActiveTask] = useState<UltronActiveTask>(IDLE_TASK)
   const [telemetry, setTelemetry] = useState<UltronTelemetry | null>(null)
@@ -80,7 +80,7 @@ export default function App() {
       id: 'welcome-annie',
       sender: 'annie',
       speaker: 'annie',
-      text: 'Hello Master! I am Annie. Say "Annie ..." to talk to me, "Ultron ..." to command Ultron, or "both ..." and we will speak one by one!',
+      text: 'Hello Master! I am Annie. Say "Annie ..." to talk to me, "Anatony ..." to command Anatony, or "both ..." and we will speak one by one!',
       emotion: 'happy',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
@@ -130,7 +130,7 @@ export default function App() {
         setUltronState('listening')
         setSpeechText(
           voiceEngine.isWakeWordRequired()
-            ? 'Listening (say "Annie" or "Ultron")...'
+            ? 'Listening (say "Annie" or "Anatony")...'
             : 'Listening (Open Mic)...'
         )
       },
@@ -192,7 +192,7 @@ export default function App() {
       } else if (evt.type === 'undo_changed' && Array.isArray(evt.payload?.history)) {
         setUndoHistory(evt.payload.history)
       } else if (evt.type === 'content' && evt.payload?.content) {
-        setDossier({ title: evt.payload.title || 'ULTRON DOSSIER', content: evt.payload.content })
+        setDossier({ title: evt.payload.title || 'ANATONY DOSSIER', content: evt.payload.content })
       } else if (evt.type === 'speak' && evt.payload?.text) {
         if (!voiceEngine.isSpeaking()) {
           const spk: SpeakerId =
@@ -275,7 +275,7 @@ export default function App() {
     setAnnieState('happy')
     setUltronState('speaking')
     setTimeout(() => setUltronState('idle'), 900)
-    setSpeechText('Dual Annie & Ultron stage activated!')
+    setSpeechText('Dual Annie & Anatony stage activated!')
     if (window.annieAPI && window.annieAPI.resizeWindow) {
       window.annieAPI.resizeWindow(640, 760)
     }
@@ -362,7 +362,7 @@ export default function App() {
       if (skillRes.executed) {
         const parsed = agentCore.parseResponse(skillRes.result)
         setSpeakerVisualState(primaryTarget, parsed.emotion)
-        setSpeechText(`[${primaryTarget === 'ultron' ? 'Ultron' : 'Annie'}] ${parsed.text}`)
+        setSpeechText(`[${primaryTarget === 'ultron' ? 'Anatony' : 'Annie'}] ${parsed.text}`)
         voiceEngine.speak(parsed.text, { speaker: primaryTarget })
         setMessages((prev) => [
           ...prev,
@@ -393,7 +393,7 @@ export default function App() {
       const speaker = targets[0]
       setSpeakerVisualState(speaker, 'thinking')
       setSpeakerVisualState(speaker === 'annie' ? 'ultron' : 'annie', 'idle')
-      setSpeechText(`${speaker === 'ultron' ? 'Ultron' : 'Annie'} is analyzing...`)
+      setSpeechText(`${speaker === 'ultron' ? 'Anatony' : 'Annie'} is analyzing...`)
 
       const fullPrompt = `${effectiveText}${memoryContext}`
       const reply = await agentCore.generateReply(fullPrompt, baseHistory, speaker, attachments)
@@ -413,7 +413,7 @@ export default function App() {
       }
 
       setSpeakerVisualState(speaker, reply.emotion)
-      setSpeechText(`[${speaker === 'ultron' ? 'Ultron' : 'Annie'}] ${reply.text}`)
+      setSpeechText(`[${speaker === 'ultron' ? 'Anatony' : 'Annie'}] ${reply.text}`)
       setMessages((prev) => [
         ...prev,
         {
@@ -429,10 +429,10 @@ export default function App() {
       return
     }
 
-    // DUAL SEQUENTIAL MODE: Both Annie and Ultron speak ONE BY ONE!
+    // DUAL SEQUENTIAL MODE: Both Annie and Anatony speak ONE BY ONE!
     const [first, second] = targets
-    const firstLabel = first === 'ultron' ? 'Ultron' : 'Annie'
-    const secondLabel = second === 'ultron' ? 'Ultron' : 'Annie'
+    const firstLabel = first === 'ultron' ? 'Anatony' : 'Annie'
+    const secondLabel = second === 'ultron' ? 'Anatony' : 'Annie'
 
     // Turn 1: First character thinks, replies, and finishes speaking completely
     setSpeakerVisualState(first, 'thinking')
@@ -548,7 +548,7 @@ export default function App() {
           onStageModeChange={handleStageModeChange}
           onSelectSpeaker={(spk) => {
             setActiveSpeaker(spk)
-            setSpeechText(`Active speaker: ${spk === 'ultron' ? 'Ultron' : 'Annie'}`)
+            setSpeechText(`Active speaker: ${spk === 'ultron' ? 'Anatony' : 'Annie'}`)
           }}
           setState={(s) => setSpeakerVisualState(activeSpeaker, s)}
           onCollapse={handleCollapse}

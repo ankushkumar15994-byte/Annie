@@ -230,7 +230,7 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
           <div className="p-4 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300">
             <UploadCloud className="w-10 h-10 animate-bounce" />
           </div>
-          <p className="text-sm font-bold text-cyan-200">Drop Files or Videos for Annie & Ultron</p>
+          <p className="text-sm font-bold text-cyan-200">Drop Files or Videos for Annie & Anatony</p>
           <p className="text-[11px] text-slate-400">Videos (.mp4, .webm, .mov, .mkv), Images, Docs, Code & Audio</p>
         </div>
       )}
@@ -260,9 +260,9 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
             }`}
           >
             {stageMode === 'dual'
-              ? 'ANNIE × ULTRON // DUAL STAGE'
+              ? 'ANNIE × ANATONY // DUAL STAGE'
               : isUltron
-              ? 'ULTRON // SOVEREIGN CORE'
+              ? 'ANATONY // SOVEREIGN CORE'
               : 'ANNIE // ANIME ASSISTANT'}
           </span>
         </div>
@@ -297,8 +297,8 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
             }`}
             title={
               wakeWordOnly
-                ? 'Wake-Word Guard ON: Only responds when you say "Annie" or "Ultron" (ignores friends chatting)'
-                : 'Open Mic ON: Responds to all speech without needing to say Annie or Ultron'
+                ? 'Wake-Word Guard ON: Only responds when you say "Annie" or "Anatony" (ignores friends chatting)'
+                : 'Open Mic ON: Responds to all speech without needing to say Annie or Anatony'
             }
           >
             {wakeWordOnly ? 'Wake: ON' : 'Open Mic'}
@@ -325,10 +325,10 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
           )}
-          {/* 3-Way Stage Switcher: Annie | Dual | Ultron */}
+          {/* 3-Way Stage Switcher: Annie | Dual | Anatony */}
           <div
             className="flex items-center bg-slate-900/90 border border-white/10 rounded-lg p-0.5 text-[10px] font-bold"
-            title="Switch between Annie only, Dual Stage (Annie & Ultron), or Ultron only"
+            title="Switch between Annie only, Dual Stage (Annie & Anatony), or Anatony only"
           >
             <button
               onClick={() => {
@@ -364,13 +364,13 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
                   : 'text-slate-400 hover:text-red-200'
               }`}
             >
-              Ultron
+              Anatony
             </button>
           </div>
           <button
             onClick={() => setShowUltronCenter(true)}
             className="p-1.5 rounded-lg hover:bg-red-500/20 text-red-400 hover:text-red-200 transition-colors"
-            title="Open Ultron Sovereign Command Center (55+ Tools, Cerebro, Chronos, Minority)"
+            title="Open Anatony Sovereign Command Center (55+ Tools, Cerebro, Chronos, Minority)"
           >
             <Shield className="w-4 h-4" />
           </button>
@@ -493,7 +493,7 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
               }`}
             >
               <div className="absolute top-2 left-2.5 flex items-center gap-1.5 z-10">
-                <span className="text-[10px] font-bold tracking-wider uppercase text-red-400">Ultron</span>
+                <span className="text-[10px] font-bold tracking-wider uppercase text-red-400">Anatony</span>
                 {(ultronState === 'speaking' || ultronState === 'thinking' || ultronState === 'listening') && (
                   <span
                     className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase ${
@@ -557,7 +557,7 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
               activeSpeaker === 'ultron' ? 'text-red-400' : 'text-pink-400'
             }`}
           >
-            {activeSpeaker === 'ultron' ? 'ULTRON:' : 'ANNIE:'}
+            {activeSpeaker === 'ultron' ? 'ANATONY:' : 'ANNIE:'}
           </span>
           {(['idle', 'listening', 'thinking', 'speaking', 'working', 'happy', 'surprised', 'cheeky'] as MascotState[]).map((s) => (
             <button
@@ -583,7 +583,7 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
           {messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 gap-2">
               <Sparkles className="w-6 h-6 text-pink-500/40 animate-pulse" />
-              <p>Ask Annie or Ultron to automate your PC, audit networks, or deploy drone swarms.</p>
+              <p>Ask Annie or Anatony to automate your PC, audit networks, or deploy drone swarms.</p>
             </div>
           ) : (
             messages.map((msg) => {
@@ -680,7 +680,7 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
                         : msg.sender === 'system'
                         ? 'System Log'
                         : msgIsUltron
-                        ? 'Ultron'
+                        ? 'Anatony'
                         : 'Annie'}{' '}
                       • {msg.timestamp}
                     </span>
@@ -833,10 +833,10 @@ export const FullBodyView: React.FC<FullBodyViewProps> = ({
             onPaste={handlePaste}
             placeholder={
               pendingAttachments.length > 0
-                ? 'Ask Annie or Ultron about your uploaded file/video...'
+                ? 'Ask Annie or Anatony about your uploaded file/video...'
                 : langMode === 'hi'
-                ? "एनी / अल्ट्रॉन को हिंदी में आदेश दें या फ़ाइल/वीडियो अपलोड करें..."
-                : "Command Annie / Ultron or drop files & videos here..."
+                ? "एनी / अनाटोनी को हिंदी में आदेश दें या फ़ाइल/वीडियो अपलोड करें..."
+                : "Command Annie / Anatony or drop files & videos here..."
             }
             className="flex-1 bg-slate-950/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-pink-500/50 transition-colors font-sans"
           />

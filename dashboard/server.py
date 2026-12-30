@@ -713,7 +713,7 @@ class DashboardServer:
   h2{color:#f87171;margin-bottom:12px}p{color:#5e6a7e;font-size:14px}
 </style></head>
 <body><div><h2>Link Expired</h2>
-<p>Press <strong style="color:#dde3ed">Remote Control</strong> in Ultron to get a new QR code.</p>
+<p>Press <strong style="color:#dde3ed">Remote Control</strong> in Anatony to get a new QR code.</p>
 </div></body></html>""")
 
             del self._pending_keys[key]
@@ -732,7 +732,7 @@ class DashboardServer:
 
             return HTMLResponse(f"""<!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Ultron Uplink</title>
+<title>Anatony Uplink</title>
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{
@@ -765,7 +765,7 @@ class DashboardServer:
 </style></head>
 <body>
 <div class="core"><div class="eye"></div></div>
-<h1>ULTRON PRIME</h1>
+<h1>ANATONY PRIME</h1>
 <p>SYNCHRONIZING NEURAL UPLINK…</p>
 <script>
   sessionStorage.setItem('ultron_token','{tok}');
@@ -960,7 +960,7 @@ class DashboardServer:
             if not _auth(req):
                 return JSONResponse({"error": "Unauthorized"}, status_code=401)
 
-            prompt = "Analyze this image captured from the phone camera. Identify key objects, text, context, or physical components, and deliver an authoritative Ultron tactical briefing."
+            prompt = "Analyze this image captured from the phone camera. Identify key objects, text, context, or physical components, and deliver an authoritative Anatony tactical briefing."
             raw_bytes: bytes | None = None
             content_type = req.headers.get("content-type", "")
 
@@ -1013,9 +1013,9 @@ class DashboardServer:
                 part = gtypes.Part.from_bytes(data=compressed_bytes, mime_type="image/jpeg")
                 analysis = gemini.text(
                     [
-                        f"You are Ultron. The Boss has captured a physical object or scene with his phone camera. "
+                        f"You are Anatony. The Boss has captured a physical object or scene with his phone camera. "
                         f"Directive: {prompt}\n"
-                        f"Provide a razor-sharp, insightful, and cinematic tactical observation. Speak in James Spader Ultron persona.",
+                        f"Provide a razor-sharp, insightful, and cinematic tactical observation. Speak in your sovereign Anatony persona.",
                         part,
                     ],
                     tier=gemini.SMART,

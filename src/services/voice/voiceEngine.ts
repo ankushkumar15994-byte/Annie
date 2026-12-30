@@ -44,10 +44,10 @@ export class VoiceEngine {
     const raw = (text || '').trim()
     if (!raw) return false
     return (
-      /\b(?:hey\s+annie|ok\s+annie|hi\s+annie|hey\s+any|ok\s+any|hey\s+ani|annie|anny|anni|eni|enni|ani|anne|anee|amy|hey\s+ultron|ok\s+ultron|hi\s+ultron|ultron|altron|oltron|ultran|oltran|ultram|altran|electron|both\s+of\s+you|annie\s+and\s+ultron|ultron\s+and\s+annie)\b/i.test(
+      /\b(?:hey\s+annie|ok\s+annie|hi\s+annie|hey\s+any|ok\s+any|hey\s+ani|annie|anny|anni|eni|enni|ani|anne|anee|amy|hey\s+anatony|ok\s+anatony|hi\s+anatony|anatony|antony|anthony|anatoni|anthoni|both\s+of\s+you|annie\s+and\s+anatony|anatony\s+and\s+annie)\b/i.test(
         raw
       ) ||
-      /(?:एनी|एनि|ऐनी|आनी|अनी|अन्नी|अल्ट्रॉन|अल्ट्रोन|अल्त्रोन|अल्ट्रान|अल्ट्रन|उल्ट्रॉन|दोनों|सुनो एनी|सुनो अल्ट्रॉन)/.test(
+      /(?:एनी|एनि|ऐनी|आनी|अनी|अन्नी|अनाटोनी|अनाटनी|एनाटोनी|एंटनी|एंथनी|दोनों|सुनो एनी|सुनो अनाटोनी)/.test(
         raw
       )
     )
@@ -56,7 +56,7 @@ export class VoiceEngine {
   public isStopSpeakingCommand(text: string): boolean {
     const cleaned = (text || '').trim()
     if (!cleaned) return false
-    return /^(?:hey|ok|okay|please|pls|bhai|yaar|boss|master|annie|ani|any|ultron|both|dono|donon|\s|,|\.|!|\?|।)*(?:stop(?:\s+(?:speaking|talking|reading|it|now|that|voice|audio))?|shut\s*up|be\s+quiet|quiet|silence|mute|enough|shh+|ruko|ruk\s*jao|chup(?:\s+ho\s+jao)?|bas(?:\s+karo)?|band\s+karo|mat\s+bolo|chup\s+raho|रुको|रुक जाओ|चुप|चुप हो जाओ|बस करो|बंद करो|मत बोलो)(?:\s*(?:please|now|pls|na|yaar|annie|ultron))?[.!?।,\s]*$/i.test(
+    return /^(?:hey|ok|okay|please|pls|bhai|yaar|boss|master|annie|ani|any|anatony|antony|anthony|both|dono|donon|\s|,|\.|!|\?|।)*(?:stop(?:\s+(?:speaking|talking|reading|it|now|that|voice|audio))?|shut\s*up|be\s+quiet|quiet|silence|mute|enough|shh+|ruko|ruk\s*jao|chup(?:\s+ho\s+jao)?|bas(?:\s+karo)?|band\s+karo|mat\s+bolo|chup\s+raho|रुको|रुक जाओ|चुप|चुप हो जाओ|बस करो|बंद करो|मत बोलो)(?:\s*(?:please|now|pls|na|yaar|annie|anatony|antony))?[.!?।,\s]*$/i.test(
       cleaned
     )
   }
@@ -421,13 +421,13 @@ export class VoiceEngine {
 
           if (this.wakeWordRequired) {
             if (!this.hasStrictWakeWord(raw)) {
-              // Quietly ignore background/friend conversation when not addressed to Annie or Ultron
+              // Quietly ignore background/friend conversation when not addressed to Annie or Anatony
               if (this._isListening) {
-                this.callbacks.onResult?.('Listening (say "Annie" or "Ultron")...', false)
+                this.callbacks.onResult?.('Listening (say "Annie" or "Anatony")...', false)
               }
               return
             }
-            // Keep "Annie" / "Ultron" in the forwarded command so downstream target routing knows which character was addressed!
+            // Keep "Annie" / "Anatony" in the forwarded command so downstream target routing knows which character was addressed!
             const cleaned = raw
               .replace(/(?:^|\s)(?:hey|ok|hi|wake up|सुनो|उठो)[,.:!?।]*/gi, ' ')
               .trim()

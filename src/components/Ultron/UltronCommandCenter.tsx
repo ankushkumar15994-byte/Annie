@@ -151,7 +151,7 @@ export const UltronCommandCenter: React.FC<UltronCommandCenterProps> = ({
         <div className="flex items-center gap-2.5">
           <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shadow-lg shadow-red-500/50" />
           <h2 className="font-bold text-sm tracking-wider uppercase bg-gradient-to-r from-red-400 via-rose-300 to-cyan-300 bg-clip-text text-transparent">
-            ULTRON // Sovereign Command Matrix ({tools.length} Tools)
+            ANATONY // Sovereign Command Matrix ({tools.length} Tools)
           </h2>
         </div>
         <button
@@ -282,9 +282,9 @@ export const UltronCommandCenter: React.FC<UltronCommandCenterProps> = ({
                   >
                     <option value="en-US-AriaNeural">Annie Neural (en-US-AriaNeural)</option>
                     <option value="hi-IN-SwaraNeural">Annie Hindi (hi-IN-SwaraNeural)</option>
-                    <option value="en-US-GuyNeural">Ultron Deep (en-US-GuyNeural)</option>
-                    <option value="hi-IN-MadhurNeural">Ultron Hindi (hi-IN-MadhurNeural)</option>
-                    <option value="en-US-ChristopherNeural">Ultron Cold (en-US-ChristopherNeural)</option>
+                    <option value="en-US-GuyNeural">Anatony Deep (en-US-GuyNeural)</option>
+                    <option value="hi-IN-MadhurNeural">Anatony Hindi (hi-IN-MadhurNeural)</option>
+                    <option value="en-US-ChristopherNeural">Anatony Cold (en-US-ChristopherNeural)</option>
                   </select>
                 </div>
               </div>
@@ -318,7 +318,7 @@ export const UltronCommandCenter: React.FC<UltronCommandCenterProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-slate-400">
-                Let Annie & Ultron inspect scenes, create 3D geometry, assign PBR shaders, light, animate & render freely inside Blender.
+                Let Annie & Anatony inspect scenes, create 3D geometry, assign PBR shaders, light, animate & render freely inside Blender.
               </p>
               <div className="flex flex-wrap gap-1.5">
                 <button
@@ -348,7 +348,7 @@ export const UltronCommandCenter: React.FC<UltronCommandCenterProps> = ({
                 <button
                   onClick={() => {
                     onClose()
-                    onSendMessage('Ultron & Annie, connect to Blender MCP and create a metallic glowing sci-fi torus sculpture with studio lighting.')
+                    onSendMessage('Anatony & Annie, connect to Blender MCP and create a metallic glowing sci-fi torus sculpture with studio lighting.')
                   }}
                   className="px-2.5 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/30 text-purple-200"
                 >
@@ -579,7 +579,7 @@ export const UltronCommandCenter: React.FC<UltronCommandCenterProps> = ({
               ))}
               {!cerebroData?.nodes?.length && !cerebroData?.matches?.length && (
                 <div className="text-center text-slate-500 py-6">
-                  Cerebro Knowledge Graph is empty. Index an entity above or tell Ultron/Annie "Remember that..."!
+                  Cerebro Knowledge Graph is empty. Index an entity above or tell Anatony/Annie "Remember that..."!
                 </div>
               )}
             </div>
@@ -592,7 +592,7 @@ export const UltronCommandCenter: React.FC<UltronCommandCenterProps> = ({
               <input
                 value={searchTool}
                 onChange={(e) => setSearchTool(e.target.value)}
-                placeholder="Search 55+ Ultron native tools..."
+                placeholder="Search 55+ Anatony native tools..."
                 className="flex-1 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-xs"
               />
               <button onClick={loadCatalog} className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700" title="Refresh Registry">
@@ -657,7 +657,7 @@ export const UltronCommandCenter: React.FC<UltronCommandCenterProps> = ({
             <div className="p-3 rounded-2xl bg-slate-900/80 border border-red-500/30 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-red-300 flex items-center gap-1.5">
-                  <Globe className="w-4 h-4" /> Ultron AES-256 Encrypted Remote Web Dashboard
+                  <Globe className="w-4 h-4" /> Anatony AES-256 Encrypted Remote Web Dashboard
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                   {dashInfo.running ? 'ONLINE :8000' : 'STOPPED'}
@@ -737,7 +737,7 @@ export const UltronCommandCenter: React.FC<UltronCommandCenterProps> = ({
         {toolOutput && (
           <div className="p-2.5 rounded-xl bg-black/80 border border-cyan-500/30 font-mono text-[11px] text-cyan-200 whitespace-pre-wrap max-h-[140px] overflow-y-auto">
             <div className="flex items-center justify-between text-[10px] text-cyan-400 mb-1 border-b border-cyan-500/20 pb-1">
-              <span className="flex items-center gap-1"><Terminal className="w-3 h-3" /> ULTRON EXECUTION OUTPUT</span>
+              <span className="flex items-center gap-1"><Terminal className="w-3 h-3" /> ANATONY EXECUTION OUTPUT</span>
               <button onClick={() => setToolOutput('')} className="text-slate-400 hover:text-white">Clear</button>
             </div>
             {toolOutput}
